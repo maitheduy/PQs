@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQ Signer · Ký số hậu lượng tử</title>
+<style>
+:root{font-family:system-ui,sans-serif;background:#f4f2ec;color:#172c32}
+body{max-width:55rem;margin:auto;padding:clamp(1.2rem,5vw,4rem)}
+h1{font-size:clamp(2.6rem,8vw,5.7rem);letter-spacing:-.075em;line-height:.96;margin:.2em 0}
+h2{font-size:1.35rem;margin-top:2rem}
+p,li{line-height:1.65}
+a{color:#0b5d56}
+.button{display:inline-block;padding:.7rem 1.1rem;background:#114640;color:white;text-decoration:none;border-radius:.4rem}
+pre{padding:1rem;overflow:auto;background:#162e32;color:#f7f3e8;border-radius:.5rem}
+header{border-bottom:1px solid #bccac4;padding-bottom:1.5rem}
+</style>
+<main>
+<header>
+<h1>PQ Signer</h1>
+<p>Ký số hậu lượng tử ML-DSA-65 cho ảnh và PDF. Ứng dụng ký và xác minh trên máy tính, với khóa riêng được lưu cục bộ.</p>
+<a class="button" href="https://github.com/maitheduy/PQs/archive/refs/heads/main.zip">Tải mã nguồn ZIP</a>
+<a href="https://github.com/maitheduy/PQs">Xem kho GitHub</a>
+</header>
+<h2>Cài đặt trên macOS</h2>
+<p>Giải nén rồi mở thư mục dự án trong VS Code. Dùng Python 3.12 hoặc 3.13 và chạy trong Terminal:</p>
+<pre><code>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest -v
+python pq_signer.py</code></pre>
+<h2>Ký và xác minh</h2>
+<ol>
+<li>Tạo khóa trong mục <strong>Quản lý khóa</strong> và xuất khóa công khai để chia sẻ.</li>
+<li>Chọn ảnh hoặc PDF, bật ô xác minh nếu cần, nhập mật khẩu và xuất gói ZIP đã ký.</li>
+<li>Mở gói trong mục <strong>Xác minh chữ ký</strong>. Đối chiếu dấu vân tay khóa qua kênh độc lập trước khi ghi nhận danh tính người ký.</li>
+</ol>
+<p>Gói ZIP chứa chữ ký tách rời và đúng tài liệu đã được ký. Ô hiển thị trên ảnh hoặc PDF giúp người nhận tìm mã hồ sơ và biết cách xác minh.</p>
+</main>
+</html>
